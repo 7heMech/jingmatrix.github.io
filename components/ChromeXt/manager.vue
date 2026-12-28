@@ -2,7 +2,7 @@
 	<h1 @click="toggle_details ? (toggle_details = !toggle_details) : refresh()">
 		{{ header }}
 	</h1>
-	<UserScript v-if="!toggle_extensions" :scripts="scripts" :toggle_details="toggle_details" @refresh="refresh"
+	<UserScript v-if="!toggle_extensions" :key="header" :scripts="scripts" :toggle_details="toggle_details" @refresh="refresh"
 		@toggle_details="toggle_details = !toggle_details" />
 	<Extension v-else :extensions="extensions" :toggle_details="toggle_details" @refresh="refresh"
 		@toggle_details="toggle_details = !toggle_details" />
@@ -26,7 +26,7 @@ const inspect_pages = ref(new Array<DevInfo>());
 const extensions = ref(new Array<ExtensionInfo>());
 
 const translation = useData().frontmatter.value;
-const header = ref(translation.not_installed);
+const header = ref("");
 
 function refresh() {
 	const action = toggle_extensions.value ? "extension" : "userscript";
@@ -43,7 +43,11 @@ if (
 	globalThis.ChromeXt.addEventListener = window.addEventListener.bind(window);
 }
 
-onMounted(() => {
+onMounted(async () => {
+	for (let i = 0; i < 100 && !globalThis.ChromeXt; i++) {
+		if (i == 10) header.value = translation.not_installed;
+		await new Promise((resolve) => setTimeout(resolve, 100));
+	}
 	if (typeof globalThis.ChromeXt !== "undefined") {
 		header.value = translation.installed;
 		globalThis.ChromeXt.addEventListener("userscript", (e: CustomEvent) => {

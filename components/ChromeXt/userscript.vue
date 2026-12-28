@@ -71,7 +71,7 @@ function deleteScript(ids: string[]) {
 }
 
 onMounted(() => {
-	globalThis.ChromeXt.addEventListener("script_meta", (e: CustomEvent) => {
+	globalThis.ChromeXt?.addEventListener("script_meta", (e: CustomEvent) => {
 		script_meta.value = e.detail[0] || "invalid";
 	});
 });
