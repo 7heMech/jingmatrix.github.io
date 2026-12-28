@@ -3,7 +3,7 @@
 		{{ translation.introduction }}
 		<a href="https://github.com/JingMatrix/ChromeXt">ChromeXt</a>.
 	</p>
-	<div v-else>
+	<div v-else class="pt-2">
 		<Meta v-if="toggle_details && script_meta != ''" :meta="script_meta" @exit="$emit('toggle_details')" />
 		<div v-else v-for="script in scripts" :key="script" class="flex min-h-14 gap-2 pr-2">
 			<button class="w-12" :aria-label="'Delete ' + getName(script)" @click="

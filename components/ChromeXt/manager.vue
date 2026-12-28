@@ -1,7 +1,10 @@
 <template>
-	<h1 @click="toggle_details ? (toggle_details = !toggle_details) : refresh()">
-		{{ header }}
-	</h1>
+	<Teleport v-if="header == translation.installed" to=".VPNavBar .container">
+		<h1 @click="toggle_details ? (toggle_details = !toggle_details) : refresh()">
+			{{ header }}
+		</h1>
+	</Teleport>
+	<h1 v-else-if="header">{{ header }}</h1>
 	<UserScript v-if="!toggle_extensions" :key="header" :scripts="scripts" :toggle_details="toggle_details" @refresh="refresh"
 		@toggle_details="toggle_details = !toggle_details" />
 	<Extension v-else :extensions="extensions" :toggle_details="toggle_details" @refresh="refresh"
@@ -90,8 +93,12 @@ h1 {
 	@apply text-center text-2xl py-8;
 }
 
+.VPNavBar h1 {
+	@apply absolute inset-0 m-auto size-fit text-lg py-4;
+}
+
 p {
-	@apply px-2 indent-2;
+	@apply px-2 py-4 indent-2;
 }
 
 a {
